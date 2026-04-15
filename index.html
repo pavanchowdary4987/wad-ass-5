@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dynamic Greeting</title>
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;   /* horizontal center */
+            align-items: center;       /* vertical center */
+            font-family: Arial;
+            background-color: #f4f4f4;
+        }
+
+        h1 {
+            font-size: 40px;
+            color: #333;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1 id="greeting"></h1>
+
+<script>
+    var hour = new Date().getHours();
+    var message;
+
+    if (hour < 12) {
+        message = "Welcome, Good Morning 🌅";
+    } 
+    else if (hour < 18) {
+        message = "Welcome, Good Afternoon ☀️";
+    } 
+    else {
+        message = "Welcome, Good Evening 🌙";
+    }
+
+    document.getElementById("greeting").innerHTML = message;
+</script>
+
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Interactive Quiz</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .quiz-box {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+            text-align: center;
+            width: 400px;
+        }
+
+        input {
+            padding: 8px;
+            width: 70%;
+            margin-right: 10px;
+        }
+
+        button {
+            padding: 8px 15px;
+            background-color: #1e3c72;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #16305a;
+        }
+
+        #result {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="quiz-box">
+
+    <h2>Interactive Quiz</h2>
+
+    <p>What is the short form of 'Web Application Development'?</p>
+
+    <input type="text" id="answer" placeholder="Enter your answer">
+    <button onclick="checkAnswer()">Submit</button>
+
+    <p id="result"></p>
+
+</div>
+
+<script>
+function checkAnswer() {
+    var userAnswer = document.getElementById("answer").value.toUpperCase();
+
+    if (userAnswer === "WAD") {
+        document.getElementById("result").innerHTML = "✅ Correct!";
+        document.getElementById("result").style.color = "green";
+    } 
+    else {
+        document.getElementById("result").innerHTML = "❌ Incorrect. Correct answer is WAD.";
+        document.getElementById("result").style.color = "red";
+    }
+}
+</script>
+
+</body>
+</html>

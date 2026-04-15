@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Form Validation</title>
+</head>
+
+<body>
+
+<h2>Registration Form</h2>
+
+<form onsubmit="return validateForm()">
+
+Name: <br>
+<input type="text" id="name"><br><br>
+
+Email: <br>
+<input type="text" id="email"><br><br>
+
+Password: <br>
+<input type="password" id="password"><br><br>
+
+Phone Number: <br>
+<input type="text" id="phone"><br><br>
+
+Date of Birth: <br>
+<input type="date" id="dob"><br><br>
+
+<input type="submit" value="Submit">
+
+<p id="error" style="color:red;"></p>
+
+</form>
+
+<script>
+
+function validateForm() {
+
+    var name = document.getElementById("name").value;
+    var email = document.getElementById("email").value;
+    var password = document.getElementById("password").value;
+    var phone = document.getElementById("phone").value;
+
+    // Name validation
+    var namePattern = /^[A-Za-z]{3,}$/;
+    if(!namePattern.test(name)) {
+        document.getElementById("error").innerHTML = "Name must contain at least 3 alphabets and no numbers/special characters.";
+        return false;
+    }
+
+    // Email validation
+    var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if(!emailPattern.test(email)) {
+        document.getElementById("error").innerHTML = "Enter valid email (username@domain.extension).";
+        return false;
+    }
+
+    // Password validation
+    var passwordPattern = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&]).{8,}$/;
+    if(!passwordPattern.test(password)) {
+        document.getElementById("error").innerHTML = "Password must be 8+ chars, include uppercase, lowercase, number & special character.";
+        return false;
+    }
+
+    // Phone validation
+    var phonePattern = /^[0-9]{10}$/;
+    if(!phonePattern.test(phone)) {
+        document.getElementById("error").innerHTML = "Phone number must be exactly 10 digits.";
+        return false;
+    }
+
+    // If all valid
+    document.getElementById("error").style.color = "green";
+    document.getElementById("error").innerHTML = "Form submitted successfully!";
+    return false; // prevent actual submit (for demo)
+}
+
+</script>
+
+</body>
+</html>
